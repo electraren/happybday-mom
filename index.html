@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Celebration</title>
+    <style>
+        /* --- 1. YOUR CUSTOM FONT --- */
+        @font-face {
+            font-family: 'MyBirthdayFont'; 
+            /* Ensure this file is in the same folder as this HTML file */
+            src: url('Tempting - PERSONAL USE ONLY.ttf'); 
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        /* --- SITE FRAME BORDER --- */
+        .site-frame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* CHANGE 'your_frame.png' TO YOUR ACTUAL FRAME FILENAME */
+            background-image: url('your_frame.png'); 
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            pointer-events: none; /* Allows you to click things "through" the frame */
+            z-index: 9999; /* Keeps it on top of everything */
+        }
+
+        /* Main Background */
+        .main-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background-image: url('mombirthday.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* --- Fairy Lights --- */
+        .lights-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .fairy-lights {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+        }
+
+        .light {
+            width: 12px;
+            height: 18px;
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            animation: flicker-light 1s infinite alternate;
+        }
+
+        .light:nth-child(3n+1) { background: #ff4d4d; box-shadow: 0 0 15px #ff4d4d; animation-delay: 0.1s; }
+        .light:nth-child(3n+2) { background: #ffd700; box-shadow: 0 0 15px #ffd700; animation-delay: 0.4s; }
+        .light:nth-child(3n)   { background: #00f2ff; box-shadow: 0 0 15px #00f2ff; animation-delay: 0.7s; }
+
+        @keyframes flicker-light {
+            from { opacity: 0.4; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* --- Happy Birthday Text --- */
+        .birthday-header {
+            font-family: 'MyBirthdayFont', sans-serif;
+            font-size: 5rem;
+            color: #fff;
+            margin: 10px 0;
+            text-align: center;
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00de, 0 0 30px #ff00de;
+            animation: text-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes text-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* --- Corner PNGs --- */
+        .corner-png {
+            position: absolute;
+            width: 140px; 
+            z-index: 100; /* Increased to ensure they stay visible under the frame */
+        }
+        .top-left { top: 40px; left: 40px; }
+        .top-right { top: 40px; right: 40px; }
+        .bottom-left { bottom: 40px; left: 40px; }
+        .bottom-right { bottom: 40px; right: 40px; }
+
+        /* --- Cake & Candle --- */
+        .cake-wrapper {
+            margin-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .cake {
+            width: 180px;
+            height: 100px;
+            background: #fff;
+            border-radius: 12px 12px 0 0;
+            border-bottom: 15px solid #4e342e;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+        }
+
+        .candle {
+            width: 12px;
+            height: 40px;
+            background: repeating-linear-gradient(45deg, #ffeb3b, #ffeb3b 5px, #fff 5px, #fff 10px);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .flame {
+            width: 14px;
+            height: 24px;
+            background: #ffcc00;
+            border-radius: 50% 50% 35% 35%;
+            position: absolute;
+            top: -28px;
+            left: -1px;
+            box-shadow: 0 0 10px #ffcc00, 0 0 25px #ff6600;
+            animation: flame-flicker 0.1s infinite alternate, candle-burn 60s linear forwards;
+        }
+
+        @keyframes flame-flicker {
+            from { transform: skewX(-3deg) scale(1); }
+            to { transform: skewX(3deg) scale(1.15); }
+        }
+
+        @keyframes candle-burn {
+            100% { transform: translateY(38px) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-frame"></div>
+
+    <div class="main-container">
+        <div class="lights-container">
+            <div class="fairy-lights">
+                <div class="light"></div><div class="light"></div><div class="light"></div>
+                <div class="light"></div><div class="light"></div><div class="light"></div>
+                <div class="light"></div><div class="light"></div><div class="light"></div>
+                <div class="light"></div><div class="light"></div><div class="light"></div>
+            </div>
+            <h1 class="birthday-header">Happy Birthday!</h1>
+        </div>
+
+        <img src="birthdaycandlecake.png" class="corner-png top-left">
+        <img src="cornerteddy.png" class="corner-png top-right">
+        <img src="discoballmom.png" class="corner-png bottom-left">
+        <img src="pandoraflowers.png" class="corner-png bottom-right">
+
+        <div class="cake-wrapper">
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+            <div class="cake"></div>
+        </div>
+    </div>
+
+</body>
+</html>
